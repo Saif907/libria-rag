@@ -1,0 +1,52 @@
+# =========================
+# Web Framework
+# =========================
+fastapi
+uvicorn[standard]
+streamlit
+
+# =========================
+# Data Validation & Config
+# =========================
+pydantic
+pydantic-settings
+python-dotenv
+
+# =========================
+# LLM Client
+# =========================
+openai
+
+# =========================
+# Vector Store & Embeddings
+# =========================
+qdrant-client
+fastembed
+onnxruntime
+
+# =========================
+# Data Streaming
+# =========================
+ijson
+
+# =========================
+# Development & Notebooks
+# =========================
+ipykernel
+
+# =========================
+# Testing
+# =========================
+pytest
+
+# =========================
+# Code Quality
+# =========================
+black
+isort
+ruff
+
+#----------------------
+
+docling
+tiktoken

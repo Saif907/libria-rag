@@ -1,0 +1,42 @@
+# Environment & Secrets (CRITICAL)
+.env
+.env.local
+*.pem
+*.key
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Package Build Files
+build/
+dist/
+*.egg-info/
+
+# Local Data, PDFs, & Vector Caches
+data/
+raw_books/
+*.pdf
+*.epub
+*.mobi
+
+# IDE & OS Files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
