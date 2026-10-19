@@ -1,0 +1,1 @@
+# Chat service test placeholder.

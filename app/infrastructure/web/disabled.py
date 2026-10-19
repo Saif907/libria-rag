@@ -1,0 +1,1 @@
+# Disabled web search placeholder.

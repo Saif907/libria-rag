@@ -1,0 +1,1 @@
+# Conversation adapter package.

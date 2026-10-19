@@ -1,0 +1,1 @@
+<!-- Tool contract documentation placeholder. -->

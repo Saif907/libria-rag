@@ -1,0 +1,1 @@
+# Web schema placeholder.

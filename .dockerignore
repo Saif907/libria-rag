@@ -1,0 +1,56 @@
+# =============================================================================
+# Libria RAG — Docker Ignore File
+# =============================================================================
+
+# 1. Security & Secrets (NEVER bake credentials into container images)
+.env
+.env.*
+env.yaml
+env*.yaml
+*.pem
+*.key
+*.cert
+service_account*.json
+
+# 2. Virtual Environments & Dependencies
+venv/
+.venv/
+env/
+ENV/
+
+# 3. Python Bytecode & Runtime Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 4. Source Control & Repository Meta
+.git/
+.gitignore
+.agents/
+.claude/
+
+# 5. Local Storage, Evaluation & Offline Ingestion
+data/
+outputs/
+notebooks/
+docs/
+tests/
+scripts/
+qdrant_storage/
+
+# 6. Development Configurations
+requirements-dev.txt
+pyproject.toml
+
+# 7. IDE & OS Artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,118 @@
+# Project tooling configuration placeholder.
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "books-rag-backend"
+version = "0.1.0"
+description = "Personal agentic RAG backend for books and self-development guidance"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Saif" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: FastAPI",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+# ==============================================================================
+# LINTER & FORMATTER (Ruff)
+# ==============================================================================
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    "venv",
+    "qdrant_storage",
+    "outputs",
+    "notebooks",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (syntax bugs, unused variables/imports)
+    "I",   # isort (clean import ordering)
+    "B",   # flake8-bugbear (common traps & design bugs)
+    "UP",  # pyupgrade (modern Python 3.11+ syntax)
+]
+ignore = [
+    "E501",  # Line length handled by formatter / prompts can be long
+    "B008",  # Do not perform function calls in argument defaults (needed for FastAPI Depends)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ==============================================================================
+# TESTING (Pytest)
+# ==============================================================================
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "unit: fast isolated unit tests",
+    "integration: tests interacting with storage, vector DB, or cloud providers",
+    "evaluation: Ragas / LLM response quality benchmarks",
+    "benchmark: retrieval speed and latency benchmarks",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+# ==============================================================================
+# COVERAGE
+# ==============================================================================
+[tool.coverage.run]
+source = ["app"]
+branch = true
+omit = [
+    "tests/*",
+    "notebooks/*",
+    "scripts/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+# ==============================================================================
+# TYPE CHECKING (Mypy)
+# ==============================================================================
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = [
+    "^venv/",
+    "^notebooks/",
+    "^qdrant_storage/",
+]

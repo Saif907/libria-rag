@@ -1,0 +1,22 @@
+# =============================================================================
+# Libria RAG — Development, Testing & Offline Ingestion Dependencies
+# Install locally with: pip install -r requirements-dev.txt
+# =============================================================================
+
+# Offline PDF Conversion & Ingestion
+docling
+
+# Testing
+pytest
+pytest-asyncio
+
+# Code Quality & Formatting
+black
+isort
+ruff
+
+# Jupyter Notebooks & Prototyping
+ipykernel
+
+# Offline RAG Benchmarking
+ragas

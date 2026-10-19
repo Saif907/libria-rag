@@ -1,0 +1,1 @@
+# Manifest builder test placeholder.

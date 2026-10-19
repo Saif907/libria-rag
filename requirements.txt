@@ -1,9 +1,13 @@
+# =============================================================================
+# Libria RAG — Production Serving Dependencies
+# =============================================================================
+
 # =========================
-# Web Framework
+# Web Framework & Server
 # =========================
 fastapi
 uvicorn[standard]
-streamlit
+python-multipart
 
 # =========================
 # Data Validation & Config
@@ -13,40 +17,33 @@ pydantic-settings
 python-dotenv
 
 # =========================
-# LLM Client
+# LLM Clients
 # =========================
 openai
+google-genai
 
 # =========================
-# Vector Store & Embeddings
+# Vector Store & Hybrid Search
 # =========================
 qdrant-client
 fastembed
 onnxruntime
 
 # =========================
-# Data Streaming
+# Chunking & Tokenization
 # =========================
-ijson
-
-# =========================
-# Development & Notebooks
-# =========================
-ipykernel
-
-# =========================
-# Testing
-# =========================
-pytest
-
-# =========================
-# Code Quality
-# =========================
-black
-isort
-ruff
-
-#----------------------
-
-docling
 tiktoken
+langchain-core
+langchain-text-splitters
+
+# =========================
+# Agent & Observability
+# =========================
+langgraph
+langsmith
+
+# =========================
+# HTTP & Resilience
+# =========================
+httpx
+tenacity
